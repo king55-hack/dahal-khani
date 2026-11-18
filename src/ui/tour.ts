@@ -1,5 +1,6 @@
 // First-run guide: highlights each part of the screen with a short explanation.
 // Text lives in i18n.ts (tour.*); this file only knows the order and what to point at.
+import { getFit } from './fit';
 import type { Strings } from './i18n';
 
 export type TourStepId =
@@ -40,7 +41,11 @@ export function tourHtml(t: Strings, index: number): string {
   const step = TOUR[index];
   const text = t.tour[step.id];
   const el = step.target ? document.querySelector(step.target) : null;
-  const r = el?.getBoundingClientRect();
+  const z = getFit();
+  const rect = el?.getBoundingClientRect();
+  const r = rect && { left: rect.left / z, top: rect.top / z, right: rect.right / z, bottom: rect.bottom / z, width: rect.width / z, height: rect.height / z };
+  const W = innerWidth / z;
+  const Hh = innerHeight / z;
   const visible = r && r.width > 0 && r.height > 0;
   // keep the card inside the safe area (iPhone notch / Dynamic Island / home bar), with a small margin
   const cs = getComputedStyle(document.documentElement);
@@ -48,8 +53,8 @@ export function tourHtml(t: Strings, index: number): string {
   const m = 10;
   const safe = {
     top: inset('--sat') + m,
-    right: innerWidth - inset('--sar') - m,
-    bottom: innerHeight - inset('--sab') - m,
+    right: W - inset('--sar') - m,
+    bottom: Hh - inset('--sab') - m,
     left: inset('--sal') + m,
   };
   const cardW = Math.min(330, safe.right - safe.left);
@@ -67,7 +72,7 @@ export function tourHtml(t: Strings, index: number): string {
     cardStyle =
       roomBelow >= roomAbove
         ? `left:${left}px;top:${Math.max(safe.top, r.bottom + 14)}px;width:${cardW}px;max-height:${Math.max(120, roomBelow)}px`
-        : `left:${left}px;bottom:${innerHeight - Math.min(safe.bottom, r.top - 14)}px;width:${cardW}px;max-height:${Math.max(120, roomAbove)}px`;
+        : `left:${left}px;bottom:${Hh - Math.min(safe.bottom, r.top - 14)}px;width:${cardW}px;max-height:${Math.max(120, roomAbove)}px`;
   }
   const dots = TOUR.map((_, i) => `<i class="${i === index ? 'on' : ''}"></i>`).join('');
   const last = index === TOUR.length - 1;

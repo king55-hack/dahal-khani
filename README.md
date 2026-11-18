@@ -30,6 +30,7 @@ Play **offline** against 3 bots (partner Sita; opponents Gajendra and Ranjana) o
 - **Natural sound:** made with the browser's audio (no files): a papery card "thwack" that is a little different every time, a ringing coin "tink", a temple bell for each Dahal, plucked-string tunes on a Nepali scale and madal drums for Kot and Baunne, all with a room echo.
 - **Nepali coin:** a gold coin with a Nepali inscription (श्री रेशम लाल रिमाल, नेपाल २०८०). After a win the coins fly up to the counter in the header and it counts up. In ⚙ Settings, tap the coin to see it big and read the inscription.
 - **Lively table:** cards fly in arcs when dealt and thrown, the winning card pops, the player whose turn it is has a pulsing ring, and the AI players (Sita, Ranjana, Gajendra) have their own portrait pictures. Motion can be turned off in ⚙ Settings, and the game respects the phone's "reduce motion" setting.
+- **Fits every screen:** on a big monitor or TV the whole game is zoomed up to fit (up to about 2.6x on 4K), so cards and text are not tiny. Phones keep their normal layout. Checked on 110 screen sizes from small phones to 8K.
 - Sound on/off, installable on phones (Add to Home Screen), and playable offline after the first visit.
 
 **Play online:** https://dahal-mara-game.rajanrimal.com.np/

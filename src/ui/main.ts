@@ -66,6 +66,7 @@ import { bubble, clearFx, dealCards, flyCoins } from './fx';
 import { cardFaceHtml } from './card-face';
 import { coinHtml, showCoinZoom, withCoin } from './coin';
 import { createRoom, listRooms, OnlineClient, SERVER_URL, type ConnStatus, type FatalReason } from './online';
+import './fit';
 import { loadPrefs, savePrefs } from './prefs';
 import { avatarFor, avatarHtml, type AvatarId } from './avatars';
 import { setSoundEnabled, sfx, unlockAudio } from './sound';

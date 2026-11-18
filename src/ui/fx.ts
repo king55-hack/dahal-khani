@@ -2,6 +2,7 @@
 // them off): cards flying out when dealing, and speech bubbles for reactions.
 import { dealOrder, type Seat } from '../engine';
 import { coinHtml } from './coin';
+import { getFit } from './fit';
 
 const layer = document.createElement('div');
 layer.className = 'fx-layer';
@@ -13,7 +14,8 @@ function seatCenter(seat: Seat): { x: number; y: number } | null {
   const el = document.querySelector(sel);
   if (!el) return null;
   const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  const z = getFit();
+  return { x: (r.left + r.width / 2) / z, y: (r.top + r.height / 2) / z };
 }
 
 /**
@@ -21,7 +23,7 @@ function seatCenter(seat: Seat): { x: number; y: number } | null {
  * Returns how long the animation takes, in ms.
  */
 export function dealCards(dealer: Seat, perPlayer: number): number {
-  const from = seatCenter(dealer) ?? { x: innerWidth / 2, y: innerHeight / 2 };
+  const from = seatCenter(dealer) ?? { x: innerWidth / getFit() / 2, y: innerHeight / getFit() / 2 };
   const order = dealOrder(dealer);
   const stagger = perPlayer > 5 ? 22 : 34;
   const fly = 360;
@@ -78,10 +80,11 @@ export function flyCoins(from: DOMRect, to: Element | null, n: number, animate: 
     for (let i = 0; i < n; i++) onArrive();
     return;
   }
-  const sx = from.left + from.width / 2;
-  const sy = from.top + from.height / 2;
-  const ex = end.left + end.width / 2;
-  const ey = end.top + end.height / 2;
+  const z = getFit();
+  const sx = (from.left + from.width / 2) / z;
+  const sy = (from.top + from.height / 2) / z;
+  const ex = (end.left + end.width / 2) / z;
+  const ey = (end.top + end.height / 2) / z;
   for (let i = 0; i < n; i++) {
     const el = document.createElement('i');
     el.className = 'fly-coin';

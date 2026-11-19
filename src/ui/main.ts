@@ -1362,7 +1362,7 @@ async function onlineShare() {
   const text = t.inviteText(online.code) + (pw ? `\n${t.invitePassword(pw)}` : '');
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Dahal Khani', text, url: url.href });
+      await navigator.share({ title: 'Dahal Capture', text, url: url.href });
       return;
     }
     await navigator.clipboard.writeText(`${text}\n${url.href}`);

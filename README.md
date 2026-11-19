@@ -1,7 +1,7 @@
-# Dahal Khani (Dahal Mara / Dahal Jeet)
+# Dahal Capture (Dahal Khani / Dahal Mara / Dahal Jeet)
 
 <p align="center">
-  <a href="https://dahal-mara-game.rajanrimal.com.np/"><img src="public/og-image.png" alt="Dahal Khani — four tens in a hand. Online + Offline Nepali card game" width="720"></a>
+  <a href="https://dahal-mara-game.rajanrimal.com.np/"><img src="public/og-image.png" alt="Dahal Capture — four tens in a hand. Online + Offline Nepali card game" width="720"></a>
 </p>
 
 <p align="center"><b><a href="https://dahal-mara-game.rajanrimal.com.np/">▶ Play now / Khelnus</a></b></p>

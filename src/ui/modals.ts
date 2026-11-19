@@ -48,8 +48,8 @@ export function languagePickerHtml(): string {
   return shell(
     `<div class="lang-pick">
       <img class="hero-art" src="icons/icon-512.png" width="112" height="112"
-        alt="Dahal Khani — four tens (Dahal) in a hand" />
-      <h2>Dahal Khani</h2>
+        alt="Dahal Capture — four tens (Dahal) in a hand" />
+      <h2>Dahal Capture</h2>
       <p class="muted">${title}</p>
       <div class="lang-grid">${languageButtons(null)}</div>
     </div>`,
@@ -86,7 +86,7 @@ export function infoHtml(t: Strings, lang: Lang, tab: InfoTab): string {
            <div class="by">${t.creditsBy}</div>
            <div class="who"></div>
            <div class="copyright"></div>
-           <div class="sub">Dahal Khani · Dahal Mara · Dahal Jeet</div>
+           <div class="sub">Dahal Capture · Dahal Khani · Dahal Mara · Dahal Jeet</div>
            <a class="portfolio" href="https://rajanrimal.com.np" target="_blank" rel="noopener noreferrer">🌐 Portfolio · rajanrimal.com.np</a>
            <div class="suits-line">♠ ♥ ♣ ♦</div>
          </div>

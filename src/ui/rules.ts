@@ -143,7 +143,7 @@ const neRom: RulesFn = (p, c) => `
 const en: RulesFn = (p, c) => `
   <h2>All rules</h2>
   <h3>1. Names</h3>
-  <p><b>Dahal Khani</b> — also called <b>Dahal Mara</b> and <b>Dahal Jeet</b>. Similar to Mendikot / Dehla Pakad in India.</p>
+  <p><b>Dahal Capture</b> — also called <b>Dahal Khani</b>, <b>Dahal Mara</b> and <b>Dahal Jeet</b>. Similar to Mendikot / Dehla Pakad in India.</p>
   <h3>2. Players and teams</h3>
   <ul>
     <li>4 players in 2 teams. Partners sit opposite each other.</li>
@@ -209,7 +209,7 @@ const en: RulesFn = (p, c) => `
 const ja: RulesFn = (p, c) => `
   <h2>全ルール</h2>
   <h3>1. 名前</h3>
-  <p><b>ダハル・カニ</b> — <b>ダハル・マラ</b>、<b>ダハル・ジート</b>とも呼ばれます。インドのメンディコート／デーラ・パカドに似たゲームです。</p>
+  <p><b>ダハル・ハンター</b> — <b>ダハル・マラ</b>、<b>ダハル・ジート</b>とも呼ばれます。インドのメンディコート／デーラ・パカドに似たゲームです。</p>
   <h3>2. プレイヤーとチーム</h3>
   <ul>
     <li>4人・2チーム。パートナーは向かい合って座ります。</li>

@@ -894,7 +894,7 @@ const en: Strings = {
   replayGuide: '🎓 Show the guide again',
   tour: {
     welcome: {
-      title: 'Welcome to Dahal Khani! 🙏',
+      title: 'Welcome to Dahal Capture! 🙏',
       body: '4 players, 2 teams. You sit at the bottom, your partner at the top. The goal: win the <b>10s (Dahal)</b>. The team that captures 3 or 4 tens wins the round.',
     },
     hand: {
@@ -965,7 +965,7 @@ const en: Strings = {
   lobbyTitle: 'Room',
   shareInvite: '📤 Send link to friends',
   copied: 'Link copied!',
-  inviteText: (code) => `Come play Dahal Khani! Room number: ${code}`,
+  inviteText: (code) => `Come play Dahal Capture! Room number: ${code}`,
   invitePassword: (pw) => `Password: ${pw}`,
   createSection: 'Create a room',
   joinSection: 'Join with room number and password',
@@ -1021,7 +1021,7 @@ const en: Strings = {
   info: 'Info',
   creditsBy: 'Game created by',
   creditsText:
-    'Dahal Khani (also Dahal Mara or Dahal Jeet) is a traditional Nepali card game, similar to Mendikot / Dehla Pakad in India. Play offline against 3 bots, or online with friends — bots fill any empty seats.',
+    'Dahal Capture (also called Dahal Khani, Dahal Mara or Dahal Jeet) is a traditional Nepali card game, similar to Mendikot / Dehla Pakad in India. Play offline against 3 bots, or online with friends — bots fill any empty seats.',
   chooseLanguage: 'Choose language',
   rulesHtml: (p, c) => `
     <h2>How to play</h2>
@@ -1183,7 +1183,7 @@ const ja: Strings = {
   replayGuide: '🎓 ガイドをもう一度見る',
   tour: {
     welcome: {
-      title: 'ダハル・カニへようこそ！ 🙏',
+      title: 'ダハル・ハンターへようこそ！ 🙏',
       body: '4人・2チーム。あなたは下、パートナーは上で同じチームです。目標は<b>10（ダハル）</b>を取ること。3枚か4枚取ったチームがラウンドに勝ちます。',
     },
     hand: {
@@ -1254,7 +1254,7 @@ const ja: Strings = {
   lobbyTitle: 'ルーム',
   shareInvite: '📤 友達にリンクを送る',
   copied: 'リンクをコピーしました！',
-  inviteText: (code) => `ダハル・カニで遊ぼう！ ルーム番号：${code}`,
+  inviteText: (code) => `ダハル・ハンターで遊ぼう！ ルーム番号：${code}`,
   invitePassword: (pw) => `パスワード：${pw}`,
   createSection: 'ルームを作成',
   joinSection: 'ルーム番号とパスワードで参加',
@@ -1310,7 +1310,7 @@ const ja: Strings = {
   info: '情報',
   creditsBy: 'このゲームの作者',
   creditsText:
-    'ダハル・カニ（ダハル・マラ、ダハル・ジート）はネパールの伝統的なトランプゲームで、インドのメンディコート／デーラ・パカドに似ています。オフラインではボット3体と、オンラインでは友達と遊べます（空席はボットが担当）。',
+    'ダハル・ハンター（ダハル・マラ、ダハル・ジート）はネパールの伝統的なトランプゲームで、インドのメンディコート／デーラ・パカドに似ています。オフラインではボット3体と、オンラインでは友達と遊べます（空席はボットが担当）。',
   chooseLanguage: '言語を選択',
   rulesHtml: (p, c) => `
     <h2>遊び方</h2>

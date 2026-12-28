@@ -48,9 +48,30 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
   return a;
 }
 
+/**
+ * Order the suits actually held so that red and black take turns, with trump
+ * leftmost. Two suits of one colour only touch when the hand leaves no choice.
+ */
+function suitOrder(held: readonly Suit[], trump: Suit | null): Suit[] {
+  const left = SUITS.filter((s) => held.includes(s));
+  const order: Suit[] = [];
+  const take = (suit: Suit) => order.push(...left.splice(left.indexOf(suit), 1));
+
+  if (trump && left.includes(trump)) take(trump);
+  while (left.length) {
+    const last = order.length ? isRed(order[order.length - 1]) : null;
+    const others = left.filter((s) => isRed(s) !== last);
+    const pool = others.length ? others : left;
+    // Take from the colour with more suits left, so it is not stranded at the end.
+    const count = (s: Suit) => left.filter((t) => isRed(t) === isRed(s)).length;
+    take(pool.reduce((best, s) => (count(s) > count(best) ? s : best)));
+  }
+  return order;
+}
+
 /** Sort by suit (trump first, colours alternating), then rank high to low. */
 export function sortHand(hand: readonly Card[], trump: Suit | null = null): Card[] {
-  const order = trump ? [trump, ...SUITS.filter((s) => s !== trump)] : [...SUITS];
+  const order = suitOrder(hand.map((c) => c.suit), trump);
   return hand
     .slice()
     .sort((a, b) => order.indexOf(a.suit) - order.indexOf(b.suit) || b.rank - a.rank);

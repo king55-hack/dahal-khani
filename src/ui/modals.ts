@@ -88,6 +88,7 @@ export function infoHtml(t: Strings, lang: Lang, tab: InfoTab): string {
            <div class="copyright"></div>
            <div class="sub">Dahal Capture · Dahal Khani · Dahal Mara · Dahal Jeet</div>
            <a class="portfolio" href="https://rajanrimal.com.np" target="_blank" rel="noopener noreferrer">🌐 Portfolio · rajanrimal.com.np</a>
+           <a class="portfolio" href="https://rajanrimal.com.np/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
            <div class="suits-line">♠ ♥ ♣ ♦</div>
          </div>
          <p>${t.creditsText}</p>`;

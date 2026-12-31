@@ -13,10 +13,12 @@ function connectSources(serverUrl: string | undefined): string {
 const csp = (serverUrl: string | undefined) =>
   [
     "default-src 'self'",
-    "script-src 'self'",
+    // AdSense needs its own scripts, frames, images and requests from many Google hosts
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
     "style-src 'self' 'unsafe-inline'", // inline style="--i:…" attributes
-    "img-src 'self' data:",
-    `connect-src ${connectSources(serverUrl)}`,
+    "img-src 'self' data: https:",
+    "frame-src https:",
+    `connect-src ${connectSources(serverUrl)} https:`,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -28,7 +30,7 @@ const securityHeaders = (CSP: string): Plugin => ({
   transformIndexHtml: (html) =>
     html.replace(
       '<meta charset="UTF-8" />',
-      `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta name="referrer" content="no-referrer" />`,
+      `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`,
     ),
 });
 

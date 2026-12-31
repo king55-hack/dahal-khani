@@ -48,6 +48,7 @@ import {
 import { escapeHtml } from './html';
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n';
 import { infoHtml, languagePickerHtml, nameHtml, onlineHtml, settingsHtml, type Modal, type RoomInfo } from './modals';
+import { loadAds } from './ads';
 import { startPresence } from './presence';
 import { TOUR, tourHtml } from './tour';
 import {
@@ -1549,6 +1550,7 @@ if (onlineForm.codeInput && SERVER_URL && !modal) {
 render();
 renderModal();
 if (!online && !modal) dealFx(null, state);
+if (!AUTOPLAY) loadAds();
 if (SERVER_URL && !AUTOPLAY) {
   startPresence(SERVER_URL, (n) => {
     liveCount = n;

@@ -1541,3 +1541,25 @@ body.bg-normal, .bg-preview.bg-normal {
 }
 @keyframes lightbox-in { from { opacity: 0; } }
 @keyframes coin-zoom-in { from { transform: scale(.4) rotateY(90deg); opacity: 0; } }
+
+/* The ad banner above the round result (see ads.ts). Fixed height, so it can never grow over the result. */
+:root { --ad-h: 90px; }
+@media (max-height: 700px) { :root { --ad-h: 50px; } }
+.result-ad {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 31;
+  display: flex;
+  justify-content: center;
+}
+.result-ad ins { display: block; width: min(728px, 100%); height: var(--ad-h); }
+html:has(.result-ad) .overlay.result { align-items: safe center; }
+html:has(.result-ad) .overlay.result {
+  padding-top: calc((var(--ad-h) + 12px) / var(--fit, 1) + env(safe-area-inset-top, 0px));
+}
+/* no ad to show: give the space back. A dialog on top: keep the ad out of its way. */
+html:has(.result-ad ins[data-ad-status="unfilled"]) .overlay.result { padding-top: 16px; }
+html:has(.result-ad ins[data-ad-status="unfilled"]) .result-ad,
+html:has(.overlay:not(.result)) .result-ad { visibility: hidden; }

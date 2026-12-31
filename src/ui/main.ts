@@ -48,7 +48,7 @@ import {
 import { escapeHtml } from './html';
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n';
 import { infoHtml, languagePickerHtml, nameHtml, onlineHtml, settingsHtml, type Modal, type RoomInfo } from './modals';
-import { loadAds } from './ads';
+import { loadAds, showResultAd } from './ads';
 import { startPresence } from './presence';
 import { TOUR, tourHtml } from './tour';
 import {
@@ -714,6 +714,7 @@ function render() {
     ${toast ? `<div class="toast">${toast}</div>` : ''}
     ${summaryHtml()}
   `;
+  showResultAd(!!app.querySelector('.overlay.result'));
 }
 
 /** "● 3" next to the 🌐 button: how many people have the game open (whatever they are playing). */

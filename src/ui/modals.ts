@@ -2,9 +2,9 @@
 // ⚙ settings and the 🌐 online lobby.
 // All text comes from i18n.ts; the creator name is inserted with textContent by main.ts.
 import { cardFaceHtml } from './card-face';
-import { coinHtml } from './coin';
+import { coinHtml, withCoin } from './coin';
 import type { Difficulty, TrumpMode } from '../engine';
-import { COIN_REWARDS, GAME_SETTINGS } from '../settings';
+import { AD_COINS, COIN_REWARDS, GAME_SETTINGS } from '../settings';
 import type { RoomListing, ServerMsg } from '../online/protocol';
 import { escapeHtml } from './html';
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n';
@@ -120,6 +120,8 @@ export function settingsHtml(
   online = false,
   /** creator's device only: unread feedback count (null = not the creator) */
   inboxUnread: number | null = null,
+  /** a rewarded ad is ready */
+  adReady = false,
 ): string {
   const bgs = BACKGROUNDS.map((bg) => {
     const b = bg.id;
@@ -157,6 +159,7 @@ export function settingsHtml(
   return shell(
     `<h2>⚙ ${t.settings}</h2>
     <div class="coin-row"><button type="button" class="coin-zoom" data-m="coin-zoom" aria-label="${t.coins}">${coinHtml()}<span class="zoom-ico" aria-hidden="true">🔍</span></button> ${t.coins}: <b>${prefs.coins}</b></div>
+    ${adReady ? `<button type="button" class="ad-reward" data-m="ad-coins">${withCoin(t.adCoins(AD_COINS))}</button>` : ''}
     ${message ? `<div class="settings-msg" role="status">${message}</div>` : ''}
     <section>
       <h3>${t.language}</h3>

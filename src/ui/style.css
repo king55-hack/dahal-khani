@@ -1563,3 +1563,11 @@ html:has(.result-ad) .overlay.result {
 html:has(.result-ad ins[data-ad-status="unfilled"]) .overlay.result { padding-top: 16px; }
 html:has(.result-ad ins[data-ad-status="unfilled"]) .result-ad,
 html:has(.overlay:not(.result)) .result-ad { visibility: hidden; }
+
+/* "watch an ad for coins" (see ads.ts) */
+.ad-reward {
+  display: block; width: 100%; margin: 0 0 10px; padding: 10px 14px;
+  border: 2px solid #d97706; border-radius: 12px; background: #fef3c7; color: #78350f;
+  font-size: 15px; font-weight: 800;
+}
+.ad-reward .nc { width: 18px; height: 18px; vertical-align: -4px; }

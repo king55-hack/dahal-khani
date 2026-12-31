@@ -6,6 +6,9 @@ const RESULT_SLOT = '5197839281'; // ad unit "dahal-round-end"
 const SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
 
 let enabled = false;
+type AdsWindow = Window & { adsbygoogle?: object[] };
+/** Both banner and reward requests go through Google's queue; it works before the script has arrived. */
+const push = (o: object) => ((window as AdsWindow).adsbygoogle ||= []).push(o);
 let resultAd: HTMLElement | null = null;
 
 /**
@@ -19,8 +22,12 @@ export function loadAds() {
   script.async = true;
   script.crossOrigin = 'anonymous';
   script.src = SRC;
+  script.dataset.adFrequencyHint = '30s';
+  // on a developer's machine Google serves test ads
+  if (location.hostname === 'localhost') script.dataset.adbreakTest = 'on';
   document.head.append(script);
   enabled = true;
+  push({ preloadAdBreaks: 'on' });
 }
 
 /**
@@ -43,6 +50,40 @@ export function showResultAd(visible: boolean) {
   slot.dataset.adSlot = RESULT_SLOT;
   resultAd.append(slot);
   document.documentElement.append(resultAd);
-  const w = window as unknown as { adsbygoogle?: object[] };
-  (w.adsbygoogle ||= []).push({});
+  push({});
+}
+
+export interface RewardEvents {
+  /** an ad is ready: show the button, and call show() from its click */
+  offer: (show: () => void) => void;
+  /** watched to the end: give the reward */
+  viewed: () => void;
+  /** the ad took over the screen / left it again (for muting the game) */
+  playing: (on: boolean) => void;
+  /** the player is done with this offer, watched or skipped */
+  closed: () => void;
+}
+
+/**
+ * Ask Google for a rewarded ad (H5 Games Ads). Coins may only be given through
+ * this: rewarding people for the ordinary banner gets an account closed. When
+ * Google has no ad, offer() is never called and no button appears.
+ */
+export function requestReward(name: string, on: RewardEvents) {
+  if (!enabled) return;
+  let shown = false;
+  push({
+    type: 'reward',
+    name,
+    beforeReward: (showAdFn: () => void) =>
+      on.offer(() => {
+        shown = true;
+        showAdFn();
+      }),
+    beforeAd: () => on.playing(true),
+    afterAd: () => on.playing(false),
+    adViewed: () => on.viewed(),
+    adDismissed: () => {},
+    adBreakDone: () => shown && on.closed(),
+  });
 }

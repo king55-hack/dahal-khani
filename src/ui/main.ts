@@ -33,7 +33,7 @@ import {
   type TrumpMode,
 } from '../engine';
 import { coinsFor, coinsLostFor } from '../coins';
-import { BOT_DELAY_MS, COPYRIGHT, CREATOR_NAME, GAME_SETTINGS, TRICK_PAUSE_MS } from '../settings';
+import { AD_COINS, BOT_DELAY_MS, COPYRIGHT, CREATOR_NAME, GAME_SETTINGS, TRICK_PAUSE_MS } from '../settings';
 import {
   cleanName,
   isRoomCode,
@@ -48,7 +48,7 @@ import {
 import { escapeHtml } from './html';
 import { LANGS, STRINGS, type Lang, type Strings } from './i18n';
 import { infoHtml, languagePickerHtml, nameHtml, onlineHtml, settingsHtml, type Modal, type RoomInfo } from './modals';
-import { loadAds, showResultAd } from './ads';
+import { loadAds, requestReward, showResultAd } from './ads';
 import { startPresence } from './presence';
 import { TOUR, tourHtml } from './tour';
 import {
@@ -386,6 +386,60 @@ function resetGame() {
   apply(newGame({ ...GAME_SETTINGS, trumpMode: prefs.mode }));
 }
 
+// ---------- rewarded ads ----------
+
+/** One offer per result screen / per visit to the shop; `show` exists only while an ad is ready. */
+type AdOffer = { show: (() => void) | null };
+let doubleOffer: AdOffer | null = null;
+let shopOffer: AdOffer | null = null;
+
+function askReward(name: string, offer: AdOffer, coins: number, redraw: () => void, closed: () => void) {
+  requestReward(name, {
+    offer: (show) => {
+      offer.show = show;
+      redraw();
+    },
+    viewed: () => {
+      prefs.coins += coins;
+      savePrefs(prefs);
+      sfx.coin();
+      showCoinCount();
+    },
+    playing: (on) => setSoundEnabled(!on && prefs.sound),
+    closed: () => {
+      closed();
+      redraw();
+    },
+  });
+}
+
+/** The button on the result screen: watch an ad, get this round's coins once more. */
+function offerDoubleCoins() {
+  if (state.phase !== 'roundOver') doubleOffer = null;
+  else if (roundCoins > 0 && !doubleOffer) {
+    const offer: AdOffer = (doubleOffer = { show: null });
+    // used up: the offer stays (without a button) until the next round
+    askReward('double-round-coins', offer, roundCoins, render, () => (offer.show = null));
+  }
+}
+
+/** The button in the settings shop: watch an ad, get a few coins. */
+function offerShopCoins() {
+  if (modal?.kind !== 'settings') shopOffer = null;
+  else if (!shopOffer) {
+    const offer: AdOffer = (shopOffer = { show: null });
+    // ask again afterwards, so the player can keep saving up
+    askReward('shop-coins', offer, AD_COINS, renderModal, () => (shopOffer = null));
+  }
+}
+
+function watchAd(offer: AdOffer | null) {
+  const show = offer?.show;
+  if (!offer || !show) return;
+  offer.show = null; // one tap, one ad
+  show();
+}
+
 // ---------- coins flying to the header ----------
 
 /** While true the header shows `coinShown` (counting up) instead of the real amount. */
@@ -665,6 +719,7 @@ function summaryHtml(): string {
       <div class="result-team">${t.roundWonBy(teamName(r.winningTeam), r.points)}</div>
       <div class="why">${why}</div>
       ${roundCoins > 0 ? `<div class="coins-earned">${withCoin(t.coinsEarned(roundCoins))}</div>` : ''}
+      ${doubleOffer?.show ? `<button class="ad-reward" data-action="ad-double">${withCoin(t.adDouble(roundCoins))}</button>` : ''}
       ${roundLost > 0 ? `<div class="coins-lost">${withCoin(t.coinsLost(roundLost))}</div>` : ''}
       </div>
       <div class="result-side">
@@ -715,6 +770,7 @@ function render() {
     ${summaryHtml()}
   `;
   showResultAd(!!app.querySelector('.overlay.result'));
+  offerDoubleCoins();
 }
 
 /** "● 3" next to the 🌐 button: how many people have the game open (whatever they are playing). */
@@ -771,7 +827,7 @@ function renderModal() {
   else if (modal.kind === 'inbox') modalRoot.innerHTML = inboxHtml(inboxState);
   else {
     const unread = inboxState.key ? (inboxState.inbox?.unread ?? 0) : null;
-    modalRoot.innerHTML = settingsHtml(t, prefs, settingsMsg, installState(), online !== null, unread);
+    modalRoot.innerHTML = settingsHtml(t, prefs, settingsMsg, installState(), online !== null, unread, !!shopOffer?.show);
   }
   const who = modalRoot.querySelector('.who');
   if (who) who.textContent = CREATOR_NAME; // never parsed as HTML
@@ -779,6 +835,7 @@ function renderModal() {
   if (copyright) copyright.textContent = COPYRIGHT;
   const overlay = modalRoot.querySelector('.overlay');
   if (overlay) overlay.scrollTop = prevScroll;
+  offerShopCoins();
 }
 
 function openModal(m: Modal | null) {
@@ -997,6 +1054,7 @@ modalRoot.addEventListener('click', (e) => {
   const mustAnswer = modal?.kind === 'lang' || modal?.kind === 'name';
   if (d.m === 'close' || (d.m === 'backdrop' && el === target && !mustAnswer)) return openModal(null);
   if (d.m === 'coin-zoom') return showCoinZoom();
+  if (d.m === 'ad-coins') return watchAd(shopOffer);
   if (d.m === 'name-ok') return submitName();
   if (d.m === 'tour') return openModal({ kind: 'tour', step: 0 });
   if (d.m === 'newgame') {
@@ -1481,6 +1539,7 @@ app.addEventListener('click', (e) => {
   }
   if (!el) return;
   if (el.dataset.action === 'next' && state.phase === 'roundOver') return startNextRound();
+  if (el.dataset.action === 'ad-double') return watchAd(doubleOffer);
   if (el.dataset.action === 'info') return openModal({ kind: 'info', tab: 'rules' });
   if (el.dataset.action === 'settings') return openModal({ kind: 'settings' });
   if (el.dataset.action === 'online') return openModal({ kind: 'online' });
@@ -1552,6 +1611,7 @@ render();
 renderModal();
 if (!online && !modal) dealFx(null, state);
 if (!AUTOPLAY) loadAds();
+offerDoubleCoins();
 if (SERVER_URL && !AUTOPLAY) {
   startPresence(SERVER_URL, (n) => {
     liveCount = n;

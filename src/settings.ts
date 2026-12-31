@@ -30,6 +30,9 @@ export const COIN_REWARDS = {
   baunne: 40, // won all 13 tricks (all 52 cards) — the maximum
 };
 
+/** Coins for watching a rewarded ad from the settings shop. */
+export const AD_COINS = 10;
+
 /** Coins taken away when the opponents win big. Only a player who already has `minCoins` or more loses any. */
 export const COIN_PENALTIES = {
   minCoins: 50,

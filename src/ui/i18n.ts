@@ -82,6 +82,8 @@ export interface Strings {
   off: string;
   coins: string;
   unlockFor: (n: number) => string;
+  adDouble: (n: number) => string;
+  adCoins: (n: number) => string;
   notEnoughCoins: (n: number) => string;
   newGame: string;
   modes: Record<TrumpMode, { name: string; desc: string }>;
@@ -264,6 +266,8 @@ const ne: Strings = {
   off: 'बन्द',
   coins: 'सिक्का',
   unlockFor: (n) => `${n} 🪙 मा खोल्नुहोस्`,
+  adDouble: (n) => `📺 विज्ञापन हेरेर +${n} सिक्का थप्नुहोस् (दोब्बर)`,
+  adCoins: (n) => `📺 विज्ञापन हेरेर +${n} सिक्का`,
   notEnoughCoins: (n) => `अझै ${n} सिक्का चाहिन्छ`,
   newGame: 'नयाँ खेल',
   modes: {
@@ -553,6 +557,8 @@ const neRom: Strings = {
   off: 'Banda',
   coins: 'Coin',
   unlockFor: (n) => `${n} 🪙 ma kholnus`,
+  adDouble: (n) => `📺 Ad herera coin double (+${n})`,
+  adCoins: (n) => `📺 Ad herera +${n} coin`,
   notEnoughCoins: (n) => `Ajhai ${n} coin chahinchha`,
   newGame: 'Naya khel',
   modes: {
@@ -842,6 +848,8 @@ const en: Strings = {
   off: 'Off',
   coins: 'Coins',
   unlockFor: (n) => `Unlock for ${n} 🪙`,
+  adDouble: (n) => `📺 Watch an ad to double (+${n})`,
+  adCoins: (n) => `📺 Watch an ad for +${n} coins`,
   notEnoughCoins: (n) => `You need ${n} more coins`,
   newGame: 'New game',
   modes: {
@@ -1131,6 +1139,8 @@ const ja: Strings = {
   off: 'オフ',
   coins: 'コイン',
   unlockFor: (n) => `${n} 🪙 で解放`,
+  adDouble: (n) => `📺 広告を見て2倍（+${n}）`,
+  adCoins: (n) => `📺 広告を見て+${n}コイン`,
   notEnoughCoins: (n) => `あと${n}コイン必要です`,
   newGame: '新しいゲーム',
   modes: {
